@@ -1,0 +1,39 @@
+name: Preparar fotos
+on:
+  push:
+    paths:
+      - 'fotos/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow pillow-heif
+      - name: Reducir fotos
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from PIL import Image, ImageOps
+          from pillow_heif import register_heif_opener
+          register_heif_opener()
+          os.makedirs('img', exist_ok=True)
+          for f in sorted(os.listdir('fotos')):
+              p = os.path.join('fotos', f)
+              try:
+                  im = ImageOps.exif_transpose(Image.open(p)).convert('RGB')
+              except Exception as e:
+                  print('skip', f, e); continue
+              if im.width > 1000:
+                  im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+              name = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(f)[0].lower()).strip('-') + '.jpg'
+              im.save(os.path.join('img', name), quality=78, progressive=True)
+              print(f, '->', name, im.size)
+          PY
+          git rm -rq fotos
+          git config user.name "web-bot"
+          git config user.email "web-bot@users.noreply.github.com"
+          git add img
+          git commit -m "Fotos preparadas" && git push
