@@ -1,0 +1,23 @@
+name: Renombrar fotos
+on:
+  push:
+    paths:
+      - '.github/workflows/renombrar.yml'
+permissions:
+  contents: write
+jobs:
+  renombrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd img
+          git mv img-6031.jpg marina-consulta.jpg
+          git mv img-6038.jpg marina-escribiendo.jpg
+          git mv img-3801.jpg despacho-mesa.jpg
+          git mv img-8508.jpg despacho-sala.jpg
+          git rm -q img-8521.jpg
+          cd ..
+          git config user.name "web-bot"
+          git config user.email "web-bot@users.noreply.github.com"
+          git commit -m "Nombres de las fotos" && git push
