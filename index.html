@@ -63,7 +63,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px}
 .hero figure img{width:100%;height:min(68vh,580px);object-fit:cover;object-position:50% 30%;border-radius:200px 200px 6px 6px;display:block}
 .hero figure::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--red);border-radius:200px 200px 6px 6px;z-index:-1}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
-.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
+.btn{max-width:100%;text-align:center;justify-content:center;line-height:1.35;padding:12px 24px}.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr);gap:32px}.hero figure{max-width:440px}.hero figure img{height:auto;aspect-ratio:4/5}}
 @media(max-width:480px){.btn.alt{margin:10px 0 0}}
 </style>
@@ -73,7 +73,8 @@ nav a{text-decoration:none;font-weight:500;font-size:15px}
 <div>
 <h1><span class="es">Abogada de familia y divorcios en Marbella</span><span class="en">Family and divorce lawyer in Marbella</span></h1>
 <p><span class="es">Más de 30 años de ejercicio. Divorcios, custodia, pensiones y patrimonio, también entre parejas de distintos países. Atendemos en español y en inglés.</span><span class="en">Over 30 years in practice. Divorce, custody, maintenance and property, including couples from different countries. We work in English and Spanish.</span></p>
-<a class="btn" href="#contacto"><span class="es">Cuéntenos su caso</span><span class="en">Tell us about your case</span></a><a class="btn alt" href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
+<a class="btn" href="https://wa.me/34607786404"><span class="es">Pedir cita por WhatsApp</span><span class="en">Request an appointment via WhatsApp</span></a><a class="btn alt" href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
+<p class="holiday-notice" style="font-size:15px;margin:14px 0 0"><span class="es">El despacho permanece cerrado por vacaciones hasta el 11 de enero de 2027. Para nuevas citas, contacte a partir de esa fecha.</span><span class="en">The office is closed for the holidays until 11 January 2027. For new appointments, please contact us from that date.</span></p>
 </div>
 <figure><img src="img/marina-consulta.jpg" width="1000" height="1500" alt="Marina Fernández entregando su tarjeta a una clienta en el despacho"></figure>
 </div>
@@ -131,7 +132,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px}
 <h2><span class="es">Todo por escrito, desde el primer día</span><span class="en">Everything in writing, from day one</span></h2>
 <p class="lead"><span class="es">Así usted tiene siempre constancia de lo que se le ha dicho y de cada paso de su asunto.</span><span class="en">So you always have a record of the advice you received and of every step in your case.</span></p>
 <div class="steps">
-<div><h3><span class="es">Nos escribe</span><span class="en">You write to us</span></h3><p><span class="es">Por correo o con el formulario, indicando brevemente el tipo de asunto. WhatsApp se reserva para citas y urgencias.</span><span class="en">By email or using the form below, briefly indicating the type of matter. WhatsApp is for appointments and urgent contact.</span></p></div>
+<div><h3><span class="es">Nos escribe</span><span class="en">You write to us</span></h3><p><span class="es">Para pedir cita, escríbanos por WhatsApp. Si lo prefiere, use el correo electrónico. WhatsApp se reserva para citas y urgencias; no se presta asesoramiento jurídico por ese medio.</span><span class="en">To request an appointment, contact us via WhatsApp. Email is an alternative. WhatsApp is for appointments and urgent contact, not legal advice.</span></p></div>
 <div><h3><span class="es">Le respondemos</span><span class="en">We reply</span></h3><p><span class="es">Le indicamos qué documentación necesitamos y le proponemos una consulta profesional de pago, con cita previa y condiciones confirmadas por escrito.</span><span class="en">We tell you which documents we need and offer a paid professional consultation by appointment, with terms confirmed in writing.</span></p></div>
 <div><h3><span class="es">Hoja de encargo</span><span class="en">Engagement letter</span></h3><p><span class="es">Antes de empezar recibe por escrito qué haremos y cuánto cuesta, sin sorpresas.</span><span class="en">Before we start you receive in writing what we will do and what it costs. No surprises.</span></p></div>
 </div>
@@ -169,7 +170,7 @@ Centro Comercial Guadalmina, Bloque 2, Planta 1ª, Oficina 11<br>29670 San Pedro
 .contact .lead{color:var(--mute)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
 .ways a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.ways small{display:block;color:var(--mute);font-size:14px}
+.ways a.appointment{display:inline-flex;padding:12px 24px;border:0;min-height:48px;line-height:1.35}.ways .note{margin-top:10px}.ways small{display:block;color:var(--mute);font-size:14px}
 .ways span.v{font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
 form{display:grid;gap:14px}
 label{font-size:14px;color:var(--mute);display:grid;gap:6px}
@@ -183,14 +184,18 @@ input:focus,textarea:focus,select:focus,.btn:focus-visible,.lang:focus-visible{o
 </style>
 <section class="sec" id="medios"><div class="w"><h2><span class="es">Marina Fernández en los medios</span><span class="en">Marina Fernández in the media</span></h2><p class="lead"><span class="es">Entrevistas, jornadas jurídicas y presencia profesional en medios e instituciones.</span><span class="en">Interviews, legal conferences and professional appearances in media and institutions.</span></p><div class="grid"><div><h3>OKDIARIO · 12/11/2026</h3><p><span class="es">Intervención de Marina Fernández en las III Jornadas Jurídicas de Marbella sobre inteligencia artificial, medios y el futuro de la abogacía.</span><span class="en">Marina Fernández spoke at the third OKDIARIO legal conference in Marbella on artificial intelligence, media and the future of legal practice.</span></p><a class="detail" href="https://okdiario.com/eventos/70-abogados-ya-usa-ia-mientras-juzgados-trabajan-herramientas-precarias-20826816" rel="noopener"><span class="es">Leer crónica</span><span class="en">Read coverage (Spanish)</span></a></div><div><h3>OKDIARIO · Programa de las jornadas</h3><p><span class="es">Mesa redonda «El futuro de la Abogacía: de la IA a la exposición en medios», 12 de noviembre de 2026.</span><span class="en">Panel on the future of legal practice, from AI to media exposure, 12 November 2026.</span></p><a class="detail" href="https://okdiario.com/eventos/vuelven-jornadas-juridicas-okdiario-marbella-reunira-elite-del-derecho-espanol-12-13-noviembre-20441410" rel="noopener"><span class="es">Ver programa</span><span class="en">View programme (Spanish)</span></a></div><div><h3>Onda Cero · 09/05/2025</h3><p><span class="es">Presentación del libro Kit de primeros auxilios procesales en el Colegio de la Abogacía de Málaga, junto al magistrado José Antonio Baena.</span><span class="en">Book presentation of Kit de primeros auxilios procesales at the Málaga Bar Association, alongside judge José Antonio Baena.</span></p><a class="detail" href="https://www.ondacero.es/emisoras/andalucia/malaga/audios-podcast/mas-de-uno/juezas-influencers-hacer-punetas-presentan-colegio-abogados-libro-kit-primeros-auxilios-procesales_20250509681dc0307024c046a3a6a459.html" rel="noopener"><span class="es">Leer publicación</span><span class="en">Read publication (Spanish)</span></a></div><div><h3>Ayuntamiento de Marbella</h3><p>I Encuentro de Comunicadores Jurídicos en Redes</p><a class="detail" href="https://www.marbella.es/actualidad/noticias/marbella-congrega-a-mas-de-un-centenar-de-profesionales-del-derecho-de-todo-el-ambito-nacional-en-el-i-encuentro-de-comunicadores-juridicos-en-redes.html" rel="noopener"><span class="es">Leer publicación</span><span class="en">Read publication (Spanish)</span></a></div><div><h3>Onda Cero</h3><p>Entrevista a Marina Fernández, organizadora del encuentro</p><a class="detail" href="https://www.ondacero.es/emisoras/andalucia/malaga/audios-podcast/mas-de-uno/marbella-acoge-primer-encuentro-comnicadores-juridicos-redes_2024092666f549d1fcf7b30001432578.html" rel="noopener"><span class="es">Leer publicación</span><span class="en">Read publication (Spanish)</span></a></div><div><h3>Babú Magazine</h3><p>Entrevista sobre trayectoria y marca personal</p><a class="detail" href="https://babumagazine.com/gente/marina-fernandez-mujer-babu-de-la-semana/" rel="noopener"><span class="es">Leer publicación</span><span class="en">Read publication (Spanish)</span></a></div></div></div></section>
 <section class="sec contact" id="contacto"><div class="w">
-<h2><span class="es">Cuéntenos su caso</span><span class="en">Tell us about your case</span></h2>
-<p class="lead"><span class="es">Solicite una cita en el despacho. Las consultas son de pago y se abonan previamente. No envíe documentación confidencial en esta primera comunicación.</span><span class="en">Request an appointment at the office. Consultations are paid in advance. Please do not send confidential documents with your initial enquiry.</span></p>
+<h2><span class="es">Pedir cita</span><span class="en">Request an appointment</span></h2>
+<p class="lead"><span class="es">Solicite cita por WhatsApp. Las consultas son de pago, con cita previa y abono previo. No se presta asesoramiento jurídico por WhatsApp. No envíe documentación confidencial en esta primera comunicación.</span><span class="en">Request an appointment via WhatsApp. Consultations are by appointment and paid in advance. We do not provide legal advice via WhatsApp. Please do not send confidential documents with your initial enquiry.</span></p>
 <div class="cgrid">
 <div class="ways">
-<a href="mailto:marinafernandezabogada@gmail.com"><small><span class="es">Correo electrónico</span><span class="en">Email</span></small><span class="v">marinafernandezabogada@gmail.com</span></a>
-<a href="https://wa.me/34607786404"><small>WhatsApp</small><span class="v">+34 607 78 64 04</span></a>
+<a class="btn appointment" href="https://wa.me/34607786404"><span class="es">Pedir cita por WhatsApp</span><span class="en">Request an appointment via WhatsApp</span></a>
+<p class="note">+34 607 78 64 04</p>
+<p class="holiday-notice note"><span class="es">El despacho permanece cerrado por vacaciones hasta el 11 de enero de 2027. Para nuevas citas, contacte a partir de esa fecha.</span><span class="en">The office is closed for the holidays until 11 January 2027. For new appointments, please contact us from that date.</span></p>
+<a href="mailto:marinafernandezabogada@gmail.com"><small><span class="es">Alternativa por correo electrónico</span><span class="en">Email alternative</span></small><span class="v">marinafernandezabogada@gmail.com</span></a>
 </div>
 <form id="f">
+<h3 style="margin:0"><span class="es">Alternativa: preparar un correo</span><span class="en">Alternative: prepare an email</span></h3>
+<p class="note"><span class="es">Este formulario es opcional: abre un borrador en su aplicación de correo, que deberá revisar y enviar.</span><span class="en">This form is optional: it opens a draft in your email app for you to review and send.</span></p>
 <label><span class="es">Nombre</span><span class="en">Name</span><input id="nombre" name="nombre" autocomplete="name" required></label>
 <label><span class="es">Correo electrónico</span><span class="en">Email</span><input id="correo" name="correo" type="email" autocomplete="email" required></label>
 <label><span class="es">Tipo de asunto</span><span class="en">Type of matter</span>
@@ -254,9 +259,9 @@ e.preventDefault();const g=i=>document.getElementById(i).value.trim();
 const en=document.documentElement.dataset.l==='en';
 const body=`${g('caso')}\n\n${g('nombre')}\n${g('correo')}`;
 location.href=`mailto:marinafernandezabogada@gmail.com?subject=${encodeURIComponent((en?'Enquiry: ':'Consulta: ')+sel.value)}&body=${encodeURIComponent(body)}`;
-document.getElementById('ok').textContent=en?'Your email app should open with the message ready. If it does not, write to marinafernandezabogada@gmail.com.':'Se abrirá su correo con el mensaje preparado. Si no se abre, escríbanos a marinafernandezabogada@gmail.com.';
+document.getElementById('ok').textContent=en?'Your email app should open a draft. Review it and select Send. If it does not open, write to marinafernandezabogada@gmail.com.':'Se abrirá su correo con un borrador. Revíselo y pulse Enviar. Si no se abre, escríbanos a marinafernandezabogada@gmail.com.';
 });
 }
 </script>
-</body>
+<script>if(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})>='2027-01-11'){document.querySelectorAll('.holiday-notice').forEach(el=>el.hidden=true)}</script></body>
 </html>
